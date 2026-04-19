@@ -12,12 +12,11 @@ from src.utils import set_seed, processed_data_path, load_pickle
 set_seed(42)
 
 # set cuda devices
-device = "cuda:0"
-# device = "cpu"
+device = "mps" if torch.backends.mps.is_available() else "cpu"
 
 # set inference hyper-parameters
 batch_size = 1024
-num_workers = 8
+num_workers = 0
 
 
 class CodeData(Dataset):
@@ -65,10 +64,10 @@ def main():
     embeddings = get_code_embeddings(loader, model, tokenizer)
     save_embeddings_to_file(embeddings, os.path.join(processed_data_path, "mimic4/embeddings.txt"))
 
-    data = CodeData(dataset="eicu")
-    loader = DataLoader(data, batch_size=batch_size, shuffle=False, num_workers=num_workers)
-    embeddings = get_code_embeddings(loader, model, tokenizer)
-    save_embeddings_to_file(embeddings, os.path.join(processed_data_path, "eicu/embeddings.txt"))
+    # data = CodeData(dataset="eicu")
+    # loader = DataLoader(data, batch_size=batch_size, shuffle=False, num_workers=num_workers)
+    # embeddings = get_code_embeddings(loader, model, tokenizer)
+    # save_embeddings_to_file(embeddings, os.path.join(processed_data_path, "eicu/embeddings.txt"))
 
 
 if __name__ == '__main__':

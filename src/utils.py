@@ -12,14 +12,8 @@ import torch
 project_path = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
 project_name = os.path.basename(project_path)
 server_name = os.uname()[1]
-remote_root = "your_local_path"
-
-try:
-    raw_data_path = os.path.join(remote_root, "raw_data")
-    remote_project_path = os.path.join(remote_root, project_name)
-    processed_data_path = os.path.join(remote_project_path, "processed_data")
-except:
-    pass
+raw_data_path = os.path.expanduser("~/Desktop/MIMIC")
+processed_data_path = os.path.join(project_path, "processed_data")
 
 
 def set_seed(seed):
@@ -103,7 +97,5 @@ if __name__ == "__main__":
     set_seed(0)
     print(project_path)
     print(project_name)
-    print(remote_root)
-    print(remote_project_path)
     print(raw_data_path)
     print(processed_data_path)
